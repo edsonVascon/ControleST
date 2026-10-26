@@ -1,0 +1,10 @@
+object fCategorias: TfCategorias
+  Left = 316
+  Height = 595
+  Top = 250
+  Width = 1119
+  Caption = 'fCategorias'
+  Position = poScreenCenter
+  LCLVersion = '4.8.0.0'
+  OnClose = FormClose
+end

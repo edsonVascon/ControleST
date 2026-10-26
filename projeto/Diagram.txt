@@ -1,0 +1,153 @@
+
+erDiagram
+    CATEGORIAS ||--o{ PRODUTOS : classifica
+    FORNECEDORES ||--o{ PRODUTOS : fornece
+    CLIENTES o|--o{ PEDIDOS : realiza
+    USUARIOS ||--o{ PEDIDOS : registra
+    PEDIDOS ||--|{ PEDIDO_ITENS : possui
+    PRODUTOS ||--o{ PEDIDO_ITENS : compoe
+    CLIENTES o|--o{ VENDAS : compra
+    USUARIOS ||--o{ VENDAS : registra
+    VENDAS ||--|{ VENDA_ITENS : possui
+    PRODUTOS ||--o{ VENDA_ITENS : compoe
+    VENDAS ||--|{ PAGAMENTOS : recebe
+    FORMAS_PAGAMENTO ||--o{ PAGAMENTOS : identifica
+    USUARIOS ||--o{ CAIXAS : opera
+    CAIXAS ||--o{ MOVIMENTOS_CAIXA : registra
+    USUARIOS ||--o{ MOVIMENTOS_CAIXA : lança
+    PRODUTOS ||--o{ MOVIMENTOS_ESTOQUE : movimenta
+    USUARIOS ||--o{ MOVIMENTOS_ESTOQUE : registra
+    VENDAS o|--o{ MOVIMENTOS_ESTOQUE : origina
+
+    CATEGORIAS {
+        int ID_CATEGORIA PK
+        varchar DESCRICAO
+        boolean ATIVO
+    }
+
+    FORNECEDORES {
+        int ID_FORNECEDOR PK
+        varchar NOME
+        varchar CNPJ_CPF
+        varchar TELEFONE
+        varchar EMAIL
+        boolean ATIVO
+    }
+
+    PRODUTOS {
+        int ID_PRODUTO PK
+        varchar CODIGO_BARRAS
+        varchar DESCRICAO
+        int ID_CATEGORIA FK
+        int ID_FORNECEDOR FK
+        decimal PRECO_CUSTO
+        decimal PRECO_VENDA
+        decimal ESTOQUE_ATUAL
+        decimal ESTOQUE_MINIMO
+        boolean ATIVO
+    }
+
+    CLIENTES {
+        int ID_CLIENTE PK
+        varchar NOME
+        varchar CPF_CNPJ
+        varchar TELEFONE
+        varchar EMAIL
+        boolean ATIVO
+    }
+
+    USUARIOS {
+        int ID_USUARIO PK
+        varchar NOME
+        varchar LOGIN
+        varchar SENHA_HASH
+        varchar PERFIL
+        boolean ATIVO
+    }
+
+    PEDIDOS {
+        int ID_PEDIDO PK
+        int ID_CLIENTE FK
+        int ID_USUARIO FK
+        datetime DATA_PEDIDO
+        decimal TOTAL
+        varchar STATUS
+    }
+
+    PEDIDO_ITENS {
+        int ID_ITEM_PEDIDO PK
+        int ID_PEDIDO FK
+        int ID_PRODUTO FK
+        decimal QUANTIDADE
+        decimal PRECO_UNITARIO
+        decimal DESCONTO
+        decimal TOTAL_ITEM
+    }
+
+    VENDAS {
+        int ID_VENDA PK
+        int ID_CLIENTE FK
+        int ID_USUARIO FK
+        datetime DATA_VENDA
+        decimal SUBTOTAL
+        decimal DESCONTO
+        decimal TOTAL
+        varchar STATUS
+    }
+
+    VENDA_ITENS {
+        int ID_ITEM_VENDA PK
+        int ID_VENDA FK
+        int ID_PRODUTO FK
+        decimal QUANTIDADE
+        decimal PRECO_UNITARIO
+        decimal DESCONTO
+        decimal TOTAL_ITEM
+    }
+
+    FORMAS_PAGAMENTO {
+        int ID_FORMA PK
+        varchar DESCRICAO
+        boolean ATIVO
+    }
+
+    PAGAMENTOS {
+        int ID_PAGAMENTO PK
+        int ID_VENDA FK
+        int ID_FORMA FK
+        decimal VALOR
+        decimal VALOR_RECEBIDO
+        decimal TROCO
+    }
+
+    CAIXAS {
+        int ID_CAIXA PK
+        int ID_USUARIO FK
+        datetime DATA_ABERTURA
+        datetime DATA_FECHAMENTO
+        decimal VALOR_INICIAL
+        decimal VALOR_FINAL
+        varchar STATUS
+    }
+
+    MOVIMENTOS_CAIXA {
+        int ID_MOVIMENTO PK
+        int ID_CAIXA FK
+        int ID_USUARIO FK
+        datetime DATA_MOVIMENTO
+        varchar TIPO
+        decimal VALOR
+        varchar DESCRICAO
+    }
+
+    MOVIMENTOS_ESTOQUE {
+        int ID_MOVIMENTO PK
+        int ID_PRODUTO FK
+        int ID_VENDA FK
+        int ID_USUARIO FK
+        datetime DATA_MOVIMENTO
+        varchar TIPO
+        decimal QUANTIDADE
+        varchar OBSERVACAO
+    }
+

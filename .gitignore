@@ -1,0 +1,24 @@
+# Arquivos compilados
+*.o
+*.ppu
+*.or
+*.a
+*.so
+*.dll
+*.exe
+*.res
+
+# Arquivos temporários do Lazarus
+*.compiled
+*.lps
+lib/
+backup/
+
+# Configurações locais
+*.local
+
+# Bancos de dados Firebird
+*.fdb
+*.gdb
+# Executavel do Linux
+font/ControleSt

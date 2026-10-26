@@ -1,0 +1,34 @@
+object fPrincipal: TfPrincipal
+  Left = 1520
+  Height = 720
+  Top = 250
+  Width = 1280
+  Caption = 'fPrincipal'
+  ClientHeight = 720
+  ClientWidth = 1280
+  Menu = MainMenu1
+  Position = poScreenCenter
+  LCLVersion = '4.8.0.0'
+  WindowState = wsMaximized
+  OnCreate = FormCreate
+  object Panel1: TPanel
+    Left = 0
+    Height = 720
+    Top = 0
+    Width = 1280
+    Align = alClient
+    TabOrder = 0
+    OnClick = Panel1Click
+  end
+  object MainMenu1: TMainMenu
+    Left = 232
+    Top = 8
+    object Cadastro: TMenuItem
+      Caption = 'Cadastro'
+      object Categoria: TMenuItem
+        Caption = 'Categoria'
+        OnClick = CategoriaClick
+      end
+    end
+  end
+end
