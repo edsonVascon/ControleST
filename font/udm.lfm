@@ -1,7 +1,7 @@
-object fDm: TfDm
+object Dm: TDm
   OldCreateOrder = False
   Height = 521
-  HorizontalOffset = 1520
+  HorizontalOffset = 1154
   VerticalOffset = 250
   Width = 716
   object ZConnection: TZConnection

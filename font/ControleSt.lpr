@@ -13,7 +13,7 @@ uses
   Forms,
   uDm,
   uPrincipal,
-  zcomponent, uCategorias { you can add units after this };
+  zcomponent, uCategorias, uCategoriaCont { you can add units after this };
 
   {$R *.res}
 
@@ -26,6 +26,6 @@ begin
   {$POP}
   Application.Initialize;
   Application.CreateForm(TfPrincipal, fPrincipal);
-  Application.CreateForm(TfDm, fDm);
+  Application.CreateForm(TDm, Dm);
   Application.Run;
 end.

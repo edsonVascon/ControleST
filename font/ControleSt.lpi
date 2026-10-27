@@ -42,7 +42,7 @@
       <Unit>
         <Filename Value="udm.pas"/>
         <IsPartOfProject Value="True"/>
-        <ComponentName Value="fDm"/>
+        <ComponentName Value="Dm"/>
         <HasResources Value="True"/>
         <ResourceBaseClass Value="DataModule"/>
         <UnitName Value="uDm"/>
@@ -66,6 +66,11 @@
         <ResourceBaseClass Value="Form"/>
         <UnitName Value="uCategorias"/>
       </Unit>
+      <Unit>
+        <Filename Value="controller/ucategoriacont.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="uCategoriaCont"/>
+      </Unit>
     </Units>
   </ProjectOptions>
   <CompilerOptions>
@@ -75,6 +80,7 @@
     </Target>
     <SearchPaths>
       <IncludeFiles Value="$(ProjOutDir)"/>
+      <OtherUnitFiles Value="controller"/>
       <UnitOutputDirectory Value="lib/$(TargetCPU)-$(TargetOS)"/>
     </SearchPaths>
     <Linking>

@@ -5,13 +5,13 @@ unit uDm;
 interface
 
 uses
-  Classes, SysUtils, ZConnection, ZDataset, Dialogs;
+  Classes, SysUtils, ZConnection, ZDataset;
 
 type
 
-  { TfDm }
+  { TDm }
 
-  TfDm = class(TDataModule)
+  TDm = class(TDataModule)
     ZConnection: TZConnection;
     qryTeste: TZQuery;
   private
@@ -22,25 +22,17 @@ type
   end;
 
 var
-  fDm: TfDm;
+  Dm: TDm;
 
 implementation
 
 {$R *.lfm}
 
-{ TfDm }
+{ TDm }
 
-procedure TfDm.TestarConsulta;
+procedure TDm.TestarConsulta;
 begin
-  qryTeste.Close;
-  qryTeste.Open;
 
-  ShowMessage(
-    'Consulta executada com sucesso!' + LineEnding + 'Categorias encontradas: ' +
-    IntToStr(qryTeste.RecordCount)
-    );
-
-  qryTeste.Close;
 end;
 
 end.
