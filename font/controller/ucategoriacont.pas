@@ -1,3 +1,4 @@
+
 unit uCategoriaCont;
 
 {$mode ObjFPC}{$H+}
@@ -5,139 +6,121 @@ unit uCategoriaCont;
 interface
 
 uses
-  Classes, SysUtils, DB, ZDataset, BufDataset;
+  Classes, SysUtils, DB, ZDataset;
 
 type
   TCategoriaController = class
   private
     FQuery: TZQuery;
-    FMemCategoria: TBufDataset;
 
   public
     constructor Create;
     destructor Destroy; override;
 
-    procedure CarregarEmMemoria;
+    procedure CarregarCategorias(const id, descricao, ativo: string);
+    procedure IncluirCategoria(const ADescricao: string);
+    procedure AtualizarCategoria(const AId: integer; const ADescricao: string);
+    procedure ExcluirCategoria(const AId: integer);
 
-    procedure IncluirCategoria(
-      const ADescricao: string
-    );
-
-    procedure AtualizarCategoria(
-      const AId: Integer;
-      const ADescricao: string
-    );
-
-    procedure ExcluirCategoria(
-      const AId: Integer
-    );
-
-    property MemCategoria: TBufDataset
-      read FMemCategoria;
+    property Query: TZQuery read FQuery;
   end;
 
 implementation
 
 uses
-  uDm;
+  uDM;
 
 constructor TCategoriaController.Create;
 begin
   inherited Create;
 
   FQuery := TZQuery.Create(nil);
-  FQuery.Connection := Dm.ZConnection;
-
-  FMemCategoria := TBufDataset.Create(nil);
+  FQuery.Connection := DM.ZConnection;
 end;
 
 destructor TCategoriaController.Destroy;
 begin
-  FMemCategoria.Free;
   FQuery.Free;
-
   inherited Destroy;
 end;
 
-procedure TCategoriaController.CarregarEmMemoria;
+procedure TCategoriaController.CarregarCategorias(const id, descricao, ativo: string);
+var
+  sql: string;
 begin
+  sql := 'SELECT ID_CATEGORIA, DESCRICAO, ATIVO ' +
+         'FROM CATEGORIAS ' +
+         'WHERE (:ID = '''' OR ID_CATEGORIA = :ID) ' +
+         'AND (:DESCRICAO = '''' OR DESCRICAO CONTAINING :DESCRICAO) ' +
+         'AND ATIVO = :ATIVO ' +
+         'ORDER BY DESCRICAO';
+
   FQuery.Close;
   FQuery.SQL.Clear;
+  FQuery.SQL.Add(sql);
 
-  FQuery.SQL.Add(
-    'SELECT id_categoria, descricao FROM categoria'
-  );
+  FQuery.ParamByName('ID').AsString := id;
+  FQuery.ParamByName('DESCRICAO').AsString := descricao;
+
+  if ativo = '' then
+    FQuery.ParamByName('ATIVO').AsBoolean := True
+  else
+    FQuery.ParamByName('ATIVO').AsBoolean := False;
 
   FQuery.Open;
-
-  FMemCategoria.Close;
-  FMemCategoria.CopyFromDataset(FQuery, True);
-
-  FQuery.Close;
 end;
 
-procedure TCategoriaController.IncluirCategoria(
-  const ADescricao: string
-);
+procedure TCategoriaController.IncluirCategoria(const ADescricao: string);
 begin
   FQuery.Close;
   FQuery.SQL.Clear;
 
   FQuery.SQL.Add(
-    'INSERT INTO categoria (descricao) ' +
-    'VALUES (:descricao)'
-  );
+    'INSERT INTO CATEGORIAS (DESCRICAO) ' + 'VALUES (:DESCRICAO)'
+    );
 
-  FQuery.ParamByName('descricao').AsString :=
+  FQuery.ParamByName('DESCRICAO').AsString :=
     ADescricao;
 
   FQuery.ExecSQL;
 
-  CarregarEmMemoria;
+  CarregarCategorias;
 end;
 
-procedure TCategoriaController.AtualizarCategoria(
-  const AId: Integer;
-  const ADescricao: string
-);
+procedure TCategoriaController.AtualizarCategoria(const AId: integer;
+  const ADescricao: string);
 begin
   FQuery.Close;
   FQuery.SQL.Clear;
 
   FQuery.SQL.Add(
-    'UPDATE categoria ' +
-    'SET descricao = :descricao ' +
-    'WHERE id_categoria = :id'
-  );
+    'UPDATE CATEGORIAS ' + 'SET DESCRICAO = :DESCRICAO ' + 'WHERE ID_CATEGORIA = :ID'
+    );
 
-  FQuery.ParamByName('descricao').AsString :=
+  FQuery.ParamByName('DESCRICAO').AsString :=
     ADescricao;
 
-  FQuery.ParamByName('id').AsInteger := AId;
+  FQuery.ParamByName('ID').AsInteger := AId;
 
   FQuery.ExecSQL;
 
-  CarregarEmMemoria;
+  CarregarCategorias;
 end;
 
-procedure TCategoriaController.ExcluirCategoria(
-  const AId: Integer
-);
+procedure TCategoriaController.ExcluirCategoria(const AId: integer);
 begin
   FQuery.Close;
   FQuery.SQL.Clear;
 
   FQuery.SQL.Add(
-    'DELETE FROM categoria ' +
-    'WHERE id_categoria = :id'
-  );
+    'DELETE FROM CATEGORIAS ' + 'WHERE ID_CATEGORIA = :ID'
+    );
 
-  FQuery.ParamByName('id').AsInteger := AId;
+  FQuery.ParamByName('ID').AsInteger := AId;
 
   FQuery.ExecSQL;
 
-  CarregarEmMemoria;
+  CarregarCategorias;
 end;
 
 end.
-
